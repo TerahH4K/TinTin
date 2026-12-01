@@ -1,4 +1,4 @@
-name: Build Tin-Tin APK
+name: Build Tiri Poro APK
 
 on:
   workflow_dispatch:
@@ -30,6 +30,15 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Apply Tiri Poro app icon
+        run: |
+          if [ -d android-res ]; then
+            cp -r android-res/* android/app/src/main/res/
+            echo "Icon applied"
+          else
+            echo "No android-res folder found - using the default icon"
+          fi
+
       - name: Sync game files
         run: npx cap sync android
 
@@ -42,5 +51,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Tin-Tin-APK
+          name: Tiri-Poro-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
